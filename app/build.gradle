@@ -35,6 +35,7 @@ android {
             def keyPath = System.getenv("KEYSTORE_PATH")
             if (keyPath != null && !keyPath.isEmpty() && file(keyPath).exists()) {
                 storeFile file(keyPath)
+                storeType System.getenv("KEYSTORE_TYPE") ?: "JKS"
                 storePassword System.getenv("KEYSTORE_PASSWORD")
                 keyAlias System.getenv("KEY_ALIAS") ?: "androiddebugkey"
                 keyPassword System.getenv("KEY_PASSWORD")
